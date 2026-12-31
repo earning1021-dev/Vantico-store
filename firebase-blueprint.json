@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A streetwear garment or accessory sold by VANTICO via direct WhatsApp ordering.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique product identifier matching the Firestore document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the product."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in Indian Rupees (INR)."
+        },
+        "collection": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Collection or category label."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Editorial description shown on product detail views."
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Available sizes (up to 8 entries)."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Short product bullet notes (up to 8 entries)."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "Optional external HTTPS or relative image URLs (up to 6)."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product is currently available to order."
+        },
+        "isVisible": {
+          "type": "boolean",
+          "description": "Whether shoppers can see this product in the storefront."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Whether the product is highlighted on the Home page."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Manual display ordering integer."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the verified owner who created this product."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "price",
+        "collection",
+        "description",
+        "sizes",
+        "highlights",
+        "imageUrls",
+        "inStock",
+        "isVisible",
+        "isFeatured",
+        "sortOrder",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified store owner record used to anchor privileged mutations.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Verified email address of the store owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner"],
+          "description": "Privileged store role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the owner record was registered."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable visible catalog products; writable solely by the verified VANTICO owner."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Verified owner access records; readable and writable only by the bootstrapped owner."
+    }
+  }
+}
