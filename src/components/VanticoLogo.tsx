@@ -1,4 +1,4 @@
-export const VANTICO_PROFILE_IMAGE = '/assets/aistudio/1798390207314_55934878.jpg';
+export const VANTICO_PROFILE_IMAGE = '/Vantico-store/IMG-20270101-WA0000(1).jpg';
 
 interface VanticoLogoProps {
   variant?: 'horizontal' | 'stacked' | 'emblem';
