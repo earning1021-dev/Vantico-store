@@ -20,6 +20,7 @@ import {
   buildProductOrderMessage,
   buildWhatsAppOrderUrl,
   formatPrice,
+  ORIGINAL_PRICE,
   resolveProductSlotImage,
 } from '../data/product';
 import type { CatalogProduct, SizeOption, UploadedPhotosMap } from '../types';
@@ -170,6 +171,7 @@ export function ProductDetailPage({
               </h1>
               <div className="mt-4 flex flex-wrap items-baseline gap-3">
                 <span className="text-2xl sm:text-3xl font-semibold text-[#E8C96A] tabular-nums">
+                  {product.price < ORIGINAL_PRICE && <s className="opacity-50 mr-2">{formatPrice(ORIGINAL_PRICE)}</s>}
                   {formatPrice(product.price)}
                 </span>
                 <span className="text-xs text-[#8A8579]">

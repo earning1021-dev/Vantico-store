@@ -7,6 +7,7 @@ import {
   WHATSAPP_DISPLAY,
   buildWhatsAppOrderUrl,
   formatPrice,
+  ORIGINAL_PRICE,
   resolveProductSlotImage,
 } from '../data/product';
 import type { CatalogProduct, PageRoute, SizeOption, UploadedPhotosMap } from '../types';
@@ -84,6 +85,7 @@ export function HomePage({
               {/* Inline product spec metadata */}
               <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#B8B3A6]">
                 <span className="text-[#F5F2EB] font-semibold tabular-nums">
+                  {featuredProduct.price < ORIGINAL_PRICE && <s className="opacity-50 mr-2">{formatPrice(ORIGINAL_PRICE)}</s>}
                   {formatPrice(featuredProduct.price)}
                 </span>
                 <span aria-hidden="true" className="text-[#D4AF37]/50">·</span>
@@ -127,6 +129,7 @@ export function HomePage({
                   {featuredProduct.name}
                 </span>
                 <span className="tabular-nums text-[#E8C96A] font-medium">
+                  {featuredProduct.price < ORIGINAL_PRICE && <s className="opacity-50 mr-2">{formatPrice(ORIGINAL_PRICE)}</s>}
                   {formatPrice(featuredProduct.price)}
                 </span>
               </div>
@@ -178,6 +181,7 @@ export function HomePage({
                     {featuredProduct.name}
                   </span>
                   <span className="text-xl font-semibold text-[#E8C96A] tabular-nums">
+                    {featuredProduct.price < ORIGINAL_PRICE && <s className="opacity-50 mr-2">{formatPrice(ORIGINAL_PRICE)}</s>}
                     {formatPrice(featuredProduct.price)}
                   </span>
                 </div>

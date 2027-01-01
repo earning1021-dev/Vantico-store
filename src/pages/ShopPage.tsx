@@ -4,6 +4,7 @@ import {
   GALLERY_SLOTS,
   buildWhatsAppOrderUrl,
   formatPrice,
+  ORIGINAL_PRICE,
   resolveProductSlotImage,
 } from '../data/product';
 import type { CatalogProduct, SizeOption, UploadedPhotosMap } from '../types';
@@ -91,6 +92,7 @@ export function ShopPage({
                     {singleProduct.name}
                   </h2>
                   <span className="text-2xl font-semibold text-[#E8C96A] tabular-nums">
+                    {singleProduct.price < ORIGINAL_PRICE && <s className="opacity-50 mr-2">{formatPrice(ORIGINAL_PRICE)}</s>}
                     {formatPrice(singleProduct.price)}
                   </span>
                 </div>
