@@ -27,13 +27,19 @@ export const DEFAULT_PRODUCT: CatalogProduct = {
     'Available across sizes S, M, L, XL, and XXL',
     'Direct order confirmation on WhatsApp',
   ],
-    imageUrls: [
+  imageUrls: [
     '/Vantico-store/front.jpg',
     '/Vantico-store/back.jpg',
     '/Vantico-store/neck.jpg',
     '/Vantico-store/flatlay.jpg',
     '/Vantico-store/model.jpg',
   ],
+  inStock: true,
+  isVisible: true,
+  isFeatured: true,
+  sortOrder: 0,
+  isSeededFallback: true,
+};
 
 // Keep PRODUCT export for backwards compatibility in shared copy
 export const PRODUCT = {
