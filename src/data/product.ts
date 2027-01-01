@@ -11,12 +11,14 @@ import type {
 export const BRAND_NAME = 'VANTICO';
 export const WHATSAPP_DISPLAY = '+91 8886188708';
 export const WHATSAPP_NUMBER = '918886188708';
-export const CURRENCY_SYMBOL = '₹';
+export const CURRENCY_SYMBOL = '$';
+
+export const ORIGINAL_PRICE = 65;
 
 export const DEFAULT_PRODUCT: CatalogProduct = {
   id: 'arise-solo-hoodie',
   name: 'ARISE SOLO HOODIE',
-  price: 550,
+  price: 55,
   collection: 'Signature Release',
   description:
     'Designed for quiet presence and everyday movement. The ARISE SOLO HOODIE pairs a clean, structured silhouette with minimal VANTICO detailing—built without clutter, excess branding, or seasonal noise. Order directly over WhatsApp with no account registration or online checkout.',
